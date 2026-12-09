@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://bvgqfihhcek65" path="res://PrjktResonanz/assets/world/goodly-2x.png" id="5_q2kx0"]
 [ext_resource type="PackedScene" uid="uid://b0o85f22f5ktf" path="res://PrjktResonanz/scenes/enemies/flying_test_enemy.tscn" id="5_uykx0"]
 [ext_resource type="Script" uid="uid://c8wtbolbvum4o" path="res://PrjktResonanz/scripts/ui/HUD.cs" id="6_p03u1"]
-[ext_resource type="Script" uid="uid://clh2kffr38fvj" path="res://PrjktResonanz/scripts/enemies/FlyingTestEnemy.cs" id="6_pxaix"]
 [ext_resource type="PackedScene" uid="uid://bk86movvsnjt1" path="res://PrjktResonanz/scenes/ui/DialogueBox.tscn" id="7_7nb08"]
 [ext_resource type="PackedScene" uid="uid://dsol41c1b6ftp" path="res://PrjktResonanz/scenes/world/savepoint.tscn" id="8_pebtb"]
 [ext_resource type="Script" uid="uid://dposrjp7yhvs6" path="res://PrjktResonanz/scripts/world/Savepoint.cs" id="9_nno3a"]
@@ -1176,7 +1175,6 @@ CoyoteTime = 0.5
 
 [node name="FlyingTestEnemy" parent="." unique_id=1890713043 instance=ExtResource("5_uykx0")]
 position = Vector2(2047, 581)
-script = ExtResource("6_pxaix")
 
 [node name="TestEnemy" parent="." unique_id=1099546113 instance=ExtResource("3_qgrfh")]
 position = Vector2(653, 892)
@@ -1231,7 +1229,7 @@ script = ExtResource("9_nno3a")
 SavepointId = 2
 
 [node name="Mondlicht" type="PointLight2D" parent="." unique_id=1908698796]
-position = Vector2(2005, 166.00037)
+position = Vector2(1954.0001, 177)
 scale = Vector2(78.90624, 52.156246)
 energy = 1.58
 shadow_enabled = true

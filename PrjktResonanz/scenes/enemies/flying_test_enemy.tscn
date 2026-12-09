@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b0o85f22f5ktf"]
 
-[ext_resource type="Script" path="res://PrjktResonanz/scenes/enemies/FlyingTestEnemy.cs" id="1_g3q20"]
+[ext_resource type="Script" uid="uid://clh2kffr38fvj" path="res://PrjktResonanz/scripts/enemies/FlyingTestEnemy.cs" id="1_g3q20"]
 [ext_resource type="Texture2D" uid="uid://dufnawx2fpxwi" path="res://PrjktResonanz/assets/sprites/enemies/flying_test_enemy/Flying Test Enemy.png" id="2_8lr2y"]
 [ext_resource type="Script" uid="uid://bpn84e1svijvi" path="res://PrjktResonanz/scripts/core/DetectionComponent.cs" id="3_vp64a"]
 [ext_resource type="Script" uid="uid://clpt8oe462y2" path="res://PrjktResonanz/scripts/core/HealthComponent.cs" id="4_5ypi4"]
