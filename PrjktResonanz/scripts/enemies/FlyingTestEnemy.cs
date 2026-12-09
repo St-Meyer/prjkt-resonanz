@@ -99,11 +99,11 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 	public override void _PhysicsProcess(double delta)
 	{
 		Vector2 velocity = Velocity;
-		if (!IsOnFloor())
+		/*if (!IsOnFloor())
 		{
 			// Add the gravity.
 			velocity += GetGravity() * (float)delta;
-		}
+		}*/
 
 		if (_isChasing)
 		{
