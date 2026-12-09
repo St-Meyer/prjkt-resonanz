@@ -53,4 +53,4 @@ script = ExtResource("5_5377l")
 
 [node name="EnemyDataComponent" type="Node" parent="." unique_id=1412401187]
 script = ExtResource("6_hpwsr")
-EnemyId = "FlyingTTestEnemy"
+EnemyId = "FlyingTestEnemy"

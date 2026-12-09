@@ -87,6 +87,7 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 	public void OnDied()
 	{
 		//TODO: _animatedSprite2D.Play("death");
+		QueueFree();
 	}
 
 	public void OnAnimationFinished()
