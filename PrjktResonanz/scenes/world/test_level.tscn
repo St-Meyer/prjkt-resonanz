@@ -1120,14 +1120,6 @@ bg_color = Color(0.073127456, 0, 0.87174207, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s4pu3"]
 bg_color = Color(3.0322374e-06, 0.7328787, 0.3923558, 1)
 
-[sub_resource type="Gradient" id="Gradient_fmqu3"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_4xr3m"]
-gradient = SubResource("Gradient_fmqu3")
-width = 65
-use_hdr = true
-fill_from = Vector2(1, 1)
-
 [sub_resource type="Gradient" id="Gradient_igw08"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0, 0.64041096, 0.9828767)
@@ -1140,12 +1132,27 @@ fill = 1
 fill_from = Vector2(0.53418803, 0.4871795)
 fill_to = Vector2(1, 1)
 
+[sub_resource type="Gradient" id="Gradient_fmqu3"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4xr3m"]
+gradient = SubResource("Gradient_fmqu3")
+width = 65
+use_hdr = true
+fill_from = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_oykwq"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l2rvo"]
+gradient = SubResource("Gradient_oykwq")
+fill_from = Vector2(1, 1)
+
 [node name="TestLevel" type="Node2D" unique_id=490565684]
 script = ExtResource("1_g8wtx")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=928430470]
 stream = ExtResource("11_igw08")
 autoplay = true
+playback_type = 1
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=423477111]
 scroll_scale = Vector2(0.1, 0.1)
@@ -1215,6 +1222,15 @@ position = Vector2(1722, 696)
 script = ExtResource("9_nno3a")
 SavepointId = 2
 
+[node name="Mondlicht" type="PointLight2D" parent="." unique_id=1908698796]
+position = Vector2(1925, 272)
+scale = Vector2(78.90624, 52.156246)
+energy = 1.58
+shadow_enabled = true
+shadow_filter = 2
+shadow_filter_smooth = 2.8
+texture = SubResource("GradientTexture2D_s4pu3")
+
 [node name="PointLight2D3" type="PointLight2D" parent="." unique_id=187685434]
 position = Vector2(774.99994, 845)
 scale = Vector2(0.3692313, 2.4904764)
@@ -1240,16 +1256,8 @@ energy = 1.6
 texture = SubResource("GradientTexture2D_4xr3m")
 
 [node name="PointLight2D6" type="PointLight2D" parent="." unique_id=2117675982]
-position = Vector2(598.00006, 880.82623)
-scale = Vector2(0.3692313, 1.2554327)
-energy = 1.24
-texture = SubResource("GradientTexture2D_4xr3m")
-
-[node name="Mondlicht" type="PointLight2D" parent="." unique_id=1908698796]
-position = Vector2(1907, 267)
-scale = Vector2(78.90624, 52.156246)
-energy = 1.58
-shadow_enabled = true
-shadow_filter = 2
-shadow_filter_smooth = 2.8
-texture = SubResource("GradientTexture2D_s4pu3")
+position = Vector2(600, 883.5)
+scale = Vector2(0.4062503, 1.2656251)
+energy = 1.42
+range_z_min = -1034
+texture = SubResource("GradientTexture2D_l2rvo")
