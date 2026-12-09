@@ -1,3 +1,56 @@
 [gd_scene format=3 uid="uid://b0o85f22f5ktf"]
 
-[node name="FlyingTestEnemy" type="Node2D" unique_id=1890713043]
+[ext_resource type="Script" path="res://PrjktResonanz/scenes/enemies/FlyingTestEnemy.cs" id="1_g3q20"]
+[ext_resource type="Texture2D" uid="uid://dufnawx2fpxwi" path="res://PrjktResonanz/assets/sprites/enemies/flying_test_enemy/Flying Test Enemy.png" id="2_8lr2y"]
+[ext_resource type="Script" uid="uid://bpn84e1svijvi" path="res://PrjktResonanz/scripts/core/DetectionComponent.cs" id="3_vp64a"]
+[ext_resource type="Script" uid="uid://clpt8oe462y2" path="res://PrjktResonanz/scripts/core/HealthComponent.cs" id="4_5ypi4"]
+[ext_resource type="Script" uid="uid://tkeqk0hl3nyl" path="res://PrjktResonanz/scripts/core/AttackComponent.cs" id="5_5377l"]
+[ext_resource type="Script" uid="uid://c218hb64l202o" path="res://PrjktResonanz/scripts/core/EnemyDataComponent.cs" id="6_hpwsr"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_01m67"]
+radius = 55.0
+height = 118.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3nbbq"]
+size = Vector2(64, 64)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p3wdn"]
+radius = 388.00516
+
+[node name="FlyingTestEnemy" type="CharacterBody2D" unique_id=1863392951]
+motion_mode = 1
+script = ExtResource("1_g3q20")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1409663784]
+texture = ExtResource("2_8lr2y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1788732692]
+position = Vector2(3, -5)
+shape = SubResource("CapsuleShape2D_01m67")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=1513347844]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1748194592]
+position = Vector2(-22, 22)
+shape = SubResource("RectangleShape2D_3nbbq")
+
+[node name="DetectionComponent" type="Node2D" parent="." unique_id=1463567106]
+script = ExtResource("3_vp64a")
+metadata/_custom_type_script = "uid://bpn84e1svijvi"
+
+[node name="DetectionArea" type="Area2D" parent="DetectionComponent" unique_id=1982801884]
+position = Vector2(0, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionComponent/DetectionArea" unique_id=1559686324]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_p3wdn")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=733949632]
+script = ExtResource("4_5ypi4")
+
+[node name="AttackComponent" type="Node" parent="." unique_id=412779799]
+script = ExtResource("5_5377l")
+
+[node name="EnemyDataComponent" type="Node" parent="." unique_id=1412401187]
+script = ExtResource("6_hpwsr")
+EnemyId = "FlyingTTestEnemy"

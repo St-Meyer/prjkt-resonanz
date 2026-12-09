@@ -1,16 +1,12 @@
 [gd_scene format=3 uid="uid://cfcmq740742wp"]
 
 [ext_resource type="Script" uid="uid://dh0ffuaa3sk0r" path="res://PrjktResonanz/scripts/enemies/TestEnemy.cs" id="1_jou66"]
-[ext_resource type="Texture2D" uid="uid://m5krcfu1agjx" path="res://PrjktResonanz/assets/sprites/enemies/New Piskel(2).png" id="2_07wie"]
-[ext_resource type="Texture2D" uid="uid://dv74mp6nicxlf" path="res://PrjktResonanz/assets/sprites/enemies/New Piskel(3).png" id="3_dvxce"]
+[ext_resource type="Texture2D" path="res://PrjktResonanz/assets/sprites/enemies/New Piskel(2).png" id="2_07wie"]
+[ext_resource type="Texture2D" path="res://PrjktResonanz/assets/sprites/enemies/New Piskel(3).png" id="3_dvxce"]
 [ext_resource type="Script" uid="uid://tkeqk0hl3nyl" path="res://PrjktResonanz/scripts/core/AttackComponent.cs" id="4_rgnb7"]
 [ext_resource type="Script" uid="uid://clpt8oe462y2" path="res://PrjktResonanz/scripts/core/HealthComponent.cs" id="5_e7r3s"]
 [ext_resource type="Script" uid="uid://bpn84e1svijvi" path="res://PrjktResonanz/scripts/core/DetectionComponent.cs" id="6_e7r3s"]
 [ext_resource type="Script" uid="uid://c218hb64l202o" path="res://PrjktResonanz/scripts/core/EnemyDataComponent.cs" id="6_r747s"]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_07wie"]
-radius = 11.0
-height = 38.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dvxce"]
 atlas = ExtResource("2_07wie")
@@ -88,6 +84,10 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_07wie"]
+radius = 11.0
+height = 38.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dvxce"]
 size = Vector2(23.5, 17.75)
 
@@ -97,15 +97,15 @@ radius = 115.43397
 [node name="TestEnemy" type="CharacterBody2D" unique_id=1099546113]
 script = ExtResource("1_jou66")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1355330231]
-position = Vector2(1, 0)
-shape = SubResource("CapsuleShape2D_07wie")
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=745934780]
 position = Vector2(-5.9604645e-08, 2.2737368e-13)
 scale = Vector2(0.33398435, 0.34179688)
 sprite_frames = SubResource("SpriteFrames_h65bn")
 animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1355330231]
+position = Vector2(1, 0)
+shape = SubResource("CapsuleShape2D_07wie")
 
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=1184635579]
 position = Vector2(-21, 0)
