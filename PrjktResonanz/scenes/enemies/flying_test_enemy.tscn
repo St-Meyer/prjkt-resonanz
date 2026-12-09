@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://c218hb64l202o" path="res://PrjktResonanz/scripts/core/EnemyDataComponent.cs" id="6_hpwsr"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oykwq"]
-radius = 50.0
+radius = 29.0
 height = 108.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3nbbq"]
@@ -42,7 +42,7 @@ metadata/_custom_type_script = "uid://bpn84e1svijvi"
 position = Vector2(0, 3)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionComponent/DetectionArea" unique_id=1559686324]
-position = Vector2(0, -5)
+position = Vector2(1, -4)
 shape = SubResource("CircleShape2D_p3wdn")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=733949632]
