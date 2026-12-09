@@ -7,9 +7,9 @@
 [ext_resource type="Script" uid="uid://tkeqk0hl3nyl" path="res://PrjktResonanz/scripts/core/AttackComponent.cs" id="5_5377l"]
 [ext_resource type="Script" uid="uid://c218hb64l202o" path="res://PrjktResonanz/scripts/core/EnemyDataComponent.cs" id="6_hpwsr"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_01m67"]
-radius = 55.0
-height = 118.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oykwq"]
+radius = 50.0
+height = 108.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3nbbq"]
 size = Vector2(64, 64)
@@ -26,7 +26,7 @@ texture = ExtResource("2_8lr2y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1788732692]
 position = Vector2(3, -5)
-shape = SubResource("CapsuleShape2D_01m67")
+shape = SubResource("CapsuleShape2D_oykwq")
 
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=1513347844]
 

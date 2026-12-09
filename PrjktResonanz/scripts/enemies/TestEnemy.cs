@@ -55,7 +55,6 @@ public partial class TestEnemy : CharacterBody2D, IDamageable
 	{
 		_currentTarget = body;
 		_isChasing = true;
-		
 	}
 
 	public void OnDetectionAreaExited()
