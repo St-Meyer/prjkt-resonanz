@@ -109,3 +109,6 @@
 	Score Soundtrack in Test_Level hinzugefügt.
 2026-12-09:
 	Flying_Test_Enemy hinzugefügt
+2026-12-11:
+	FlyingTestEnemy random Movement gegeben
+	Light mit Ebenen getestet.
