@@ -16,6 +16,9 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 	private Node2D _currentTarget;
 	private bool _isChasing;
 	private bool _isInAttackRange;
+	private Vector2 _dir;
+	private Godot.Timer _wanderTimer;
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -26,6 +29,7 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 		_healthComponent = GetNode<HealthComponent>("HealthComponent");
 		_detectionComponent = GetNode<DetectionComponent>("DetectionComponent");
 		_enemyData = GetNode<EnemyDataComponent>("EnemyDataComponent");
+		_wanderTimer = GetNode<Godot.Timer>("Timer");
 
 		_damageNumberScene =GD.Load<PackedScene>("res://PrjktResonanz/scenes/ui/damage_number.tscn");
 
@@ -36,6 +40,7 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 		_healthComponent.Died += OnDied;
 		_detectionComponent.TargetDetected += OnDetectionAreaEntered;
 		_detectionComponent.TargetLost += OnDetectionAreaExited;
+		_wanderTimer.Timeout += OnTimerTimeout;
 
 		//TODO: _animatedSprite2D.Play("idle");
 		_attackHitbox.Monitoring = true;
@@ -51,8 +56,11 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 
 	public void OnDetectionAreaEntered(Node2D body)
 	{
-		_currentTarget = body;
-		_isChasing = true;
+		if (body is Player)
+		{
+			_currentTarget = body;
+			_isChasing = true;
+		}
 	}
 
 	public void OnDetectionAreaExited()
@@ -96,39 +104,50 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 		QueueFree();
 	}
 
+	public void OnTimerTimeout()
+	{
+		GD.Print("Tick");
+		var times = new[] {1.0, 1.5, 2.0};
+		var directs = new[] {Vector2.Down, Vector2.Up, Vector2.Left, Vector2.Right};
+		double time = times[GD.RandRange(0, times.Length -1)];
+		_wanderTimer.WaitTime = time;
+		if (!_isChasing)
+		{
+			_dir = directs[GD.RandRange(0, directs.Length - 1)];
+		}
+		GD.Print(_dir);
+	}
+
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _PhysicsProcess(double delta)
 	{
 		Vector2 velocity = Velocity;
-		/*if (!IsOnFloor())
-		{
-			// Add the gravity.
-			velocity += GetGravity() * (float)delta;
-		}*/
 
 		if (_isChasing)
 		{
-			Vector2 direction = (_currentTarget.GlobalPosition - this.GlobalPosition).Normalized();
-			velocity.X = direction.X * _enemyData.Speed;
+			_dir = (_currentTarget.GlobalPosition - this.GlobalPosition).Normalized();
+			velocity.X = _dir.X * _enemyData.Speed;
+			velocity.Y = _dir.Y * _enemyData.Speed;
 			
 			// Looking right
-			if (direction.X < 0)
+			if (_dir.X < 0)
 			{
 				_sprite2D.FlipH = false;
 				_attackHitbox.Position = new Vector2(-Mathf.Abs(
-					_attackHitbox.Position.X), _attackHitbox.Position.Y);
+				_attackHitbox.Position.X), _attackHitbox.Position.Y);
 			}
 			// Looking left
 			else
 			{
 				_sprite2D.FlipH = true;
 				_attackHitbox.Position = new Vector2(Mathf.Abs(
-					_attackHitbox.Position.X), _attackHitbox.Position.Y);
+				_attackHitbox.Position.X), _attackHitbox.Position.Y);
 			}
 		}
 		else
 		{
-			velocity.X = 0;
+			velocity.X = _dir.X * _enemyData.Speed;
+			velocity.Y = _dir.Y * _enemyData.Speed;
 		}
 
 		if (_isInAttackRange)
