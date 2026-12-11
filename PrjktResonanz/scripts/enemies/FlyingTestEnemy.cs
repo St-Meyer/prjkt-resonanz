@@ -69,7 +69,8 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 		_isChasing = false;
 	}
 
-	public void OnAttackHitboxBodyEntered(Node2D body) {
+	public void OnAttackHitboxBodyEntered(Node2D body) 
+	{
 		if (body is Player player)
 		{
 			_player = player;
@@ -80,9 +81,12 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 
 	public void OnAttackHitboxBodyExited(Node2D body)
 	{
-		_player = null;
-		_isChasing = true;
-		_isInAttackRange = false;
+		if (body is Player)
+		{
+			_player = null;
+			_isChasing = true;
+			_isInAttackRange = false;
+		}
 	}
 
 	public void OnAttackExecuted(int damage, bool crit)
@@ -106,16 +110,14 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 
 	public void OnTimerTimeout()
 	{
-		GD.Print("Tick");
 		var times = new[] {1.0, 1.5, 2.0};
 		var directs = new[] {Vector2.Down, Vector2.Up, Vector2.Left, Vector2.Right};
 		double time = times[GD.RandRange(0, times.Length -1)];
 		_wanderTimer.WaitTime = time;
-		if (!_isChasing)
+		if (!_isChasing && !_isInAttackRange)
 		{
 			_dir = directs[GD.RandRange(0, directs.Length - 1)];
 		}
-		GD.Print(_dir);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -123,7 +125,7 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 	{
 		Vector2 velocity = Velocity;
 
-		if (_isChasing)
+		if (_isChasing && _currentTarget != null)
 		{
 			_dir = (_currentTarget.GlobalPosition - this.GlobalPosition).Normalized();
 			velocity.X = _dir.X * _enemyData.Speed;
