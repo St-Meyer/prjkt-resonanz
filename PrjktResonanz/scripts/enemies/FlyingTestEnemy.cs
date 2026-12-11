@@ -19,6 +19,7 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		_sprite2D = GetNode<Sprite2D>("Sprite2D");
 		// TODO: _animatedSprite2D = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		_attackHitbox = GetNode<Area2D>("AttackHitbox");
 		_attackComponent = GetNode<AttackComponent>("AttackComponent");

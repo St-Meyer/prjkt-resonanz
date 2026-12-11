@@ -11,9 +11,10 @@ config_version=5
 [application]
 
 config/name="PRJKTResonanz"
+config/version="0.01"
 run/main_scene="uid://bsxopv0m4hx4d"
 config/features=PackedStringArray("4.8", "C#", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://cf74mnw0wls5l"
 
 [autoload]
 
