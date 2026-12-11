@@ -129,26 +129,26 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 			_dir = (_currentTarget.GlobalPosition - this.GlobalPosition).Normalized();
 			velocity.X = _dir.X * _enemyData.Speed;
 			velocity.Y = _dir.Y * _enemyData.Speed;
-			
-			// Looking right
-			if (_dir.X < 0)
-			{
-				_sprite2D.FlipH = false;
-				_attackHitbox.Position = new Vector2(-Mathf.Abs(
-				_attackHitbox.Position.X), _attackHitbox.Position.Y);
-			}
-			// Looking left
-			else
-			{
-				_sprite2D.FlipH = true;
-				_attackHitbox.Position = new Vector2(Mathf.Abs(
-				_attackHitbox.Position.X), _attackHitbox.Position.Y);
-			}
 		}
 		else
 		{
 			velocity.X = _dir.X * _enemyData.Speed;
 			velocity.Y = _dir.Y * _enemyData.Speed;
+		}
+		
+		// Looking right
+		if (_dir.X < 0)
+		{
+			_sprite2D.FlipH = false;
+			_attackHitbox.Position = new Vector2(-Mathf.Abs(
+			_attackHitbox.Position.X), _attackHitbox.Position.Y);
+		}
+		// Looking left
+		else
+		{
+			_sprite2D.FlipH = true;
+			_attackHitbox.Position = new Vector2(Mathf.Abs(
+			_attackHitbox.Position.X), _attackHitbox.Position.Y);
 		}
 
 		if (_isInAttackRange)

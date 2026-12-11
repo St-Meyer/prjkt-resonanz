@@ -1212,10 +1212,6 @@ position = Vector2(928.5, 828.00006)
 scale = Vector2(0.42187455, 1.0624993)
 texture = SubResource("GradientTexture2D_uykx0")
 
-[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1724004186]
-position = Vector2(-3, 6)
-color = Color(0.13682574, 0.13682574, 0.13682568, 1)
-
 [node name="Lyra" parent="." unique_id=1363985345 instance=ExtResource("1_7qb4f")]
 light_mask = 7
 position = Vector2(565, 894)
@@ -1241,6 +1237,10 @@ position = Vector2(-1, -7.999996)
 skew = 0.008726646
 occluder = SubResource("OccluderPolygon2D_4tlux")
 occluder_light_mask = 0
+
+[node name="NightBlue" type="CanvasModulate" parent="." unique_id=1724004186]
+position = Vector2(-3, 6)
+color = Color(0.13682574, 0.13682574, 0.13682568, 1)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=850460352]
 script = ExtResource("6_p03u1")
