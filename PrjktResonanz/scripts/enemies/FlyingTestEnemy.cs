@@ -127,15 +127,11 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 		if (_isChasing && _currentTarget != null)
 		{
 			_dir = (_currentTarget.GlobalPosition - this.GlobalPosition).Normalized();
-			velocity.X = _dir.X * _enemyData.Speed;
-			velocity.Y = _dir.Y * _enemyData.Speed;
 		}
-		else
-		{
-			velocity.X = _dir.X * _enemyData.Speed;
-			velocity.Y = _dir.Y * _enemyData.Speed;
-		}
-		
+
+		velocity.X = _dir.X * _enemyData.Speed;
+		velocity.Y = _dir.Y * _enemyData.Speed;
+
 		// Looking right
 		if (_dir.X < 0)
 		{
