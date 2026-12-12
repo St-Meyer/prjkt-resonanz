@@ -112,3 +112,5 @@
 2026-12-11:
 	FlyingTestEnemy random Movement gegeben
 	Light mit Ebenen getestet.
+2026-12-12:
+	Light mit Ebenen weiter getestet.
