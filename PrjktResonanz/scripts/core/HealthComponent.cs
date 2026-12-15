@@ -25,7 +25,6 @@ public partial class HealthComponent : Node, IDamageable
 	{
 		_playerData = GetNode<PlayerData>("/root/PlayerData");
 		_maxHealth = _playerData.MaxHealth;
-		_playerData.CurrentHealth = _maxHealth;
 		_currentHealth = _playerData.CurrentHealth;
 	}
 	
