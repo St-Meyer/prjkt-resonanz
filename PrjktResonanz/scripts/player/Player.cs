@@ -69,7 +69,6 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 	{
 		_animatedSprite2D.Play("death");
 		_isDead = true;
-		GD.Print("DEATH: " + _playerData.CurrentHealth);
 	}
 
 	public async void OnAnimationFinished()

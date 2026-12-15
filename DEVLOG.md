@@ -116,4 +116,4 @@
 	Light mit Ebenen weiter getestet.
 2026-12-15:
 	Bugfixing - CurrentHealth wird beim neuladen eines Spielstandes nicht resettet
-	Bugfixing - Neues Spiel setzt active Save auf null und resettet das Health.
+	Bugfixing - Neues Spiel setzt activeSave auf null und resettet das Health.

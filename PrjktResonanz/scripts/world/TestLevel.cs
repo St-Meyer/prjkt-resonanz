@@ -23,7 +23,6 @@ public partial class TestLevel : Node2D
 					player.GlobalPosition = sp.GlobalPosition;
 					playerData.CurrentHealth = saveManager.ActiveSave.CurrentHealth;
 					playerData.EmitSignal(PlayerData.SignalName.HealthChanged, playerData.CurrentHealth);
-					GD.Print("LOAD: " + playerData.CurrentHealth);
 				}
 			}
 		}
