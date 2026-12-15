@@ -1166,11 +1166,11 @@ stream = ExtResource("11_igw08")
 autoplay = true
 playback_type = 1
 
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=423477111]
+[node name="Paralax - Hintergrund" type="Parallax2D" parent="." unique_id=423477111]
 scroll_scale = Vector2(0.1, 0.1)
 follow_viewport = false
 
-[node name="Nightsky_PLACEHOLDER" type="TextureRect" parent="Parallax2D" unique_id=1568079081]
+[node name="Nightsky_PLACEHOLDER" type="TextureRect" parent="Paralax - Hintergrund" unique_id=1568079081]
 z_index = -2
 offset_left = -32.0
 offset_top = -453.0
@@ -1179,7 +1179,7 @@ offset_bottom = 1641.0
 texture = ExtResource("1_qgrfh")
 metadata/_edit_lock_ = true
 
-[node name="Moonlight" type="PointLight2D" parent="Parallax2D" unique_id=1908698796]
+[node name="Moonlight" type="PointLight2D" parent="Paralax - Hintergrund" unique_id=1908698796]
 z_index = -2
 position = Vector2(1999, 121.000015)
 scale = Vector2(78.90624, 52.156246)
@@ -1191,10 +1191,10 @@ shadow_item_cull_mask = 5
 texture = SubResource("GradientTexture2D_s4pu3")
 metadata/_edit_lock_ = true
 
-[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1015253423]
+[node name="Parallax - Gebäude" type="Parallax2D" parent="." unique_id=1015253423]
 light_mask = 2
 
-[node name="Skyscraper_PLACEHOLDER" type="TextureRect" parent="Parallax2D2" unique_id=1627731227]
+[node name="Skyscraper_PLACEHOLDER" type="TextureRect" parent="Parallax - Gebäude" unique_id=1627731227]
 light_mask = 3
 z_index = -1
 offset_left = 20.0
@@ -1204,7 +1204,7 @@ offset_bottom = 985.0
 texture = ExtResource("4_uykx0")
 metadata/_edit_lock_ = true
 
-[node name="DoorLight" type="PointLight2D" parent="Parallax2D2" unique_id=633506443]
+[node name="DoorLight" type="PointLight2D" parent="Parallax - Gebäude" unique_id=633506443]
 light_mask = 0
 z_index = -1
 position = Vector2(772.5, 787.5)
@@ -1216,7 +1216,7 @@ shadow_item_cull_mask = 4
 texture = SubResource("GradientTexture2D_oykwq")
 metadata/_edit_lock_ = true
 
-[node name="LightStripeLeft" type="PointLight2D" parent="Parallax2D2" unique_id=1580539442]
+[node name="LightStripeLeft" type="PointLight2D" parent="Parallax - Gebäude" unique_id=1580539442]
 position = Vector2(487.00003, 797.00006)
 scale = Vector2(0.42187455, 1.8124999)
 range_item_cull_mask = 2
@@ -1225,7 +1225,7 @@ shadow_item_cull_mask = 4
 texture = SubResource("GradientTexture2D_uykx0")
 metadata/_edit_lock_ = true
 
-[node name="LightStripeRight" type="PointLight2D" parent="Parallax2D2" unique_id=4904390]
+[node name="LightStripeRight" type="PointLight2D" parent="Parallax - Gebäude" unique_id=4904390]
 position = Vector2(1058, 797)
 scale = Vector2(0.42187455, 1.8124999)
 range_item_cull_mask = 2
@@ -1234,7 +1234,7 @@ shadow_item_cull_mask = 4
 texture = SubResource("GradientTexture2D_uykx0")
 metadata/_edit_lock_ = true
 
-[node name="BlueStripeLeft" type="PointLight2D" parent="Parallax2D2" unique_id=1343909400]
+[node name="BlueStripeLeft" type="PointLight2D" parent="Parallax - Gebäude" unique_id=1343909400]
 position = Vector2(643.00006, 828)
 scale = Vector2(0.50781083, 2.5468748)
 color = Color(0, 0.657234, 0.96973234, 1)
@@ -1244,7 +1244,7 @@ shadow_item_cull_mask = 4
 texture = SubResource("GradientTexture2D_uykx0")
 metadata/_edit_lock_ = true
 
-[node name="BlueStripeRight" type="PointLight2D" parent="Parallax2D2" unique_id=1133055372]
+[node name="BlueStripeRight" type="PointLight2D" parent="Parallax - Gebäude" unique_id=1133055372]
 position = Vector2(900.75006, 825.5)
 scale = Vector2(0.50781083, 2.5468748)
 color = Color(0, 0.657234, 0.96973234, 1)
@@ -1254,9 +1254,9 @@ shadow_item_cull_mask = 4
 texture = SubResource("GradientTexture2D_uykx0")
 metadata/_edit_lock_ = true
 
-[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=444261629]
+[node name="Parallax - Spielerebene" type="Parallax2D" parent="." unique_id=444261629]
 
-[node name="Streetlight_PLACEHOLDER" type="TextureRect" parent="Parallax2D3" unique_id=506460908]
+[node name="Streetlight_PLACEHOLDER" type="TextureRect" parent="Parallax - Spielerebene" unique_id=506460908]
 light_mask = 4
 offset_left = 533.0
 offset_top = 806.0
@@ -1266,7 +1266,7 @@ texture = ExtResource("5_pxaix")
 expand_mode = 3
 metadata/_edit_lock_ = true
 
-[node name="PointLight2D" type="PointLight2D" parent="Parallax2D3" unique_id=1679379583]
+[node name="PointLight2D" type="PointLight2D" parent="Parallax - Spielerebene" unique_id=1679379583]
 light_mask = 4
 position = Vector2(561.00006, 813)
 scale = Vector2(1.9609374, 400.00012)
@@ -1276,7 +1276,7 @@ shadow_enabled = true
 shadow_item_cull_mask = 7
 texture = SubResource("GradientTexture1D_pxaix")
 
-[node name="LightOccluder2D" type="LightOccluder2D" parent="Parallax2D3" unique_id=897975088]
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Parallax - Spielerebene" unique_id=897975088]
 light_mask = 0
 visibility_layer = 0
 position = Vector2(0, 2)

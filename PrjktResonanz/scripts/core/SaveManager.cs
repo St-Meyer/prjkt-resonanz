@@ -34,8 +34,8 @@ public partial class SaveManager : Node
         if (json != null)
         {
             save = JsonSerializer.Deserialize<SaveData>(json.GetAsText());
+            json.Close();
         }
-        json.Close();
         return save;
         
     }
