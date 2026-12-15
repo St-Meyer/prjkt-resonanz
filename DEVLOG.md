@@ -114,3 +114,5 @@
 	Light mit Ebenen getestet.
 2026-12-12:
 	Light mit Ebenen weiter getestet.
+2026-12-15:
+	Bugfixing

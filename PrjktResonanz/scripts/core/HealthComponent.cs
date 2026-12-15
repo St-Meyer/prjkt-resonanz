@@ -20,6 +20,14 @@ public partial class HealthComponent : Node, IDamageable
 		_maxHealth = _enemyData.MaxHealth;
 		_currentHealth = _maxHealth;
 	}
+
+	public void LoadPlayerData()
+	{
+		_playerData = GetNode<PlayerData>("/root/PlayerData");
+		_maxHealth = _playerData.MaxHealth;
+		_playerData.CurrentHealth = _maxHealth;
+		_currentHealth = _playerData.CurrentHealth;
+	}
 	
 	public override void _Ready()
 	{		
@@ -31,10 +39,7 @@ public partial class HealthComponent : Node, IDamageable
 		
 		if (PlayerDataPath != null && !PlayerDataPath.IsEmpty)
 		{
-			_playerData = GetNode<PlayerData>("/root/PlayerData");
-			_maxHealth = _playerData.MaxHealth;
-			_playerData.CurrentHealth = _maxHealth;
-			_currentHealth = _maxHealth;
+			CallDeferred(nameof(LoadPlayerData));
 		}
 
 		IsDead = false;

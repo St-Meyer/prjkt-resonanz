@@ -47,6 +47,7 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 	// Methode, wenn Schaden genommen wird
 	public void TakeDamage(int damage, bool crit)
 	{
+		GD.Print("DAMAGE-START: " + _playerData.CurrentHealth);
 		HealthComponent.TakeDamage(damage, crit);
 	}
 
@@ -68,6 +69,7 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 	{
 		_animatedSprite2D.Play("death");
 		_isDead = true;
+		GD.Print("DEATH: " + _playerData.CurrentHealth);
 	}
 
 	public async void OnAnimationFinished()
