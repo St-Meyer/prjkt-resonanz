@@ -7,11 +7,14 @@ public partial class StartScreen : Control
 	private Button _btnLoadGame;
 	private Button _btnOptions;
 	private Button _btnExitGame;
+	private SaveManager _saveManager;
+	private PlayerData _playerData;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		var saveManager = GetNode<SaveManager>("/root/SaveManager");
+		_saveManager = GetNode<SaveManager>("/root/SaveManager");
+		_playerData = GetNode<PlayerData>("/root/PlayerData");
 		_btnNewGame = GetNode<Button>("HBoxContainer/btnNewGame");
 		_btnLoadGame = GetNode<Button>("HBoxContainer/btnLoadGame");
 		_btnOptions = GetNode<Button>("HBoxContainer/btnOptions");
@@ -23,7 +26,7 @@ public partial class StartScreen : Control
 		_btnExitGame.Pressed += HandleExitPressed;
 
 		// Load Game Button ausgegraut, wenn kein Savefile vorhanden ist
-		_btnLoadGame.Disabled = !saveManager.HasSave(1);
+		_btnLoadGame.Disabled = !_saveManager.HasSave(1);
 	}
 
 	// Spiel wird beendet
@@ -44,9 +47,8 @@ public partial class StartScreen : Control
 	// TODO: Szenenwechsel auf Level mit aktuellen Speicherpunkt
 	private void HandleLoadGamePressed()
 	{
-		var saveManager = GetNode<SaveManager>("/root/SaveManager");
-		saveManager.ActiveSave = saveManager.Load(1);
-		if (saveManager.ActiveSave != null)
+		_saveManager.ActiveSave = _saveManager.Load(1);
+		if (_saveManager.ActiveSave != null)
 		{
 			GetTree().ChangeSceneToFile("res://PrjktResonanz/scenes/world/test_level.tscn");
 		}
@@ -56,6 +58,8 @@ public partial class StartScreen : Control
 	// TODO: Laden auf erstes echtes Level
 	private void HandleNewGamePressed()
 	{
+		_playerData.CurrentHealth = _playerData.MaxHealth;
+		_saveManager.ActiveSave = null;
 		GetTree().ChangeSceneToFile("res://PrjktResonanz/scenes/world/test_level.tscn");
 	}
 }
