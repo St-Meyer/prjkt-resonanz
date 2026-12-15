@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dx5xjnwf6n4nk" path="res://PrjktResonanz/assets/sprites/lyra/ChatGPT Image 8. Juni 2026, 12_32_37(1).png" id="2_eywtg"]
 [ext_resource type="Texture2D" uid="uid://cgymr7yh6xedf" path="res://PrjktResonanz/assets/sprites/lyra/tod2(2).png" id="2_ky7ax"]
 [ext_resource type="Script" uid="uid://clpt8oe462y2" path="res://PrjktResonanz/scripts/core/HealthComponent.cs" id="3_ehwie"]
+[ext_resource type="Texture2D" uid="uid://t46cccoy2kq6" path="res://PrjktResonanz/assets/sprites/lyra/running.png" id="4_357oo"]
 [ext_resource type="Script" uid="uid://tkeqk0hl3nyl" path="res://PrjktResonanz/scripts/core/AttackComponent.cs" id="4_ky7ax"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w8mub"]
@@ -34,6 +35,38 @@ region = Rect2(512, 0, 128, 128)
 atlas = ExtResource("2_eywtg")
 region = Rect2(0, 0, 128, 128)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_357oo"]
+atlas = ExtResource("4_357oo")
+region = Rect2(0, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aia6k"]
+atlas = ExtResource("4_357oo")
+region = Rect2(96, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ewdg"]
+atlas = ExtResource("4_357oo")
+region = Rect2(192, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynpfc"]
+atlas = ExtResource("4_357oo")
+region = Rect2(288, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgy8a"]
+atlas = ExtResource("4_357oo")
+region = Rect2(0, 128, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhrjb"]
+atlas = ExtResource("4_357oo")
+region = Rect2(96, 128, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k080v"]
+atlas = ExtResource("4_357oo")
+region = Rect2(192, 128, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bbjkm"]
+atlas = ExtResource("4_357oo")
+region = Rect2(288, 128, 96, 128)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_tmhjf"]
 animations = [{
 "frames": [{
@@ -63,6 +96,35 @@ animations = [{
 "loop": 1,
 "name": &"idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_357oo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aia6k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ewdg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynpfc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgy8a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhrjb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k080v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bbjkm")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 8.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tp8mg"]
@@ -79,7 +141,7 @@ light_mask = 5
 position = Vector2(2.2737368e-13, -2.3841858e-07)
 scale = Vector2(0.2783203, 0.34375)
 sprite_frames = SubResource("SpriteFrames_tmhjf")
-animation = &"idle"
+animation = &"running"
 
 [node name="AttackHitBox" type="Area2D" parent="." unique_id=1115798563]
 position = Vector2(-27, 1)

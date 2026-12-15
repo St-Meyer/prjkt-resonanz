@@ -16,6 +16,7 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 	private bool _onAttack;
 	private float _attackTimer;
 	private bool _isDead;
+	private bool _isRunning;
 	private bool _isInCutscene;
 	private Area2D _attackHitbox;
 	private AnimatedSprite2D _animatedSprite2D;
@@ -35,6 +36,7 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 		_speed = _playerData.Speed;
 		_attackTime = _playerData.AttackTime;
 		
+		_isRunning = false;
 		_isDead = false;
 		_attackHitbox.Monitoring = false;
 
@@ -47,7 +49,6 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 	// Methode, wenn Schaden genommen wird
 	public void TakeDamage(int damage, bool crit)
 	{
-		GD.Print("DAMAGE-START: " + _playerData.CurrentHealth);
 		HealthComponent.TakeDamage(damage, crit);
 	}
 
@@ -67,8 +68,8 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 
 	public void OnDied()
 	{
-		_animatedSprite2D.Play("death");
 		_isDead = true;
+		_animatedSprite2D.Play("death");
 	}
 
 	public async void OnAnimationFinished()
@@ -83,6 +84,11 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if (!_isDead && !_isRunning)
+		{
+			_animatedSprite2D.Play("idle");
+		}
+
 		Vector2 velocity = Velocity;
 	
 		// Coyote Timer
@@ -123,6 +129,8 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 		
 		if (direction != 0 && !_isInCutscene && !_isDead)
 		{
+			_isRunning = true;
+			_animatedSprite2D.Play("running");
 			if (Input.IsActionPressed("speedup") && IsOnFloor() && !_isDead) {
 				velocity.X = direction * _speed * 1.5f;
 			}
@@ -132,13 +140,13 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 			
 			// Looking right
 			if (direction < 0) {
-				_animatedSprite2D.FlipH = false;
+				_animatedSprite2D.FlipH = true;
 				_attackHitbox.Position = new Vector2(-Mathf.Abs(
 					_attackHitbox.Position.X), _attackHitbox.Position.Y);
 			}
 			// Looking left
 			else {
-				_animatedSprite2D.FlipH = true;
+				_animatedSprite2D.FlipH = false;
 				_attackHitbox.Position = new Vector2(Mathf.Abs(
 					_attackHitbox.Position.X), _attackHitbox.Position.Y);
 			} 
@@ -146,6 +154,7 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 		}
 		else
 		{
+			_isRunning = false;
 			velocity.X = Mathf.MoveToward(Velocity.X, 0, _speed);
 		}
 		
