@@ -49,6 +49,7 @@ public partial class HealthComponent : Node, IDamageable
 		if (!IsDead)
 		{
 			_currentHealth -= damage;
+			
 			EmitSignal(SignalName.HealthChanged, _currentHealth);
 			
 			if (PlayerDataPath != null && !PlayerDataPath.IsEmpty)

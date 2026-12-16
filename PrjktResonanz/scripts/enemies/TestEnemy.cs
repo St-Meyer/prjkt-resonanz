@@ -15,6 +15,7 @@ public partial class TestEnemy : CharacterBody2D, IDamageable
 	private Node2D _currentTarget;
 	private bool _isChasing;
 	private bool _isInAttackRange;
+	private Tween _flashTween;
 
 	[Export] public float Speed = 150.0f;
 
@@ -45,6 +46,10 @@ public partial class TestEnemy : CharacterBody2D, IDamageable
 	public void TakeDamage(int damage, bool crit)
 	{
 		_healthComponent.TakeDamage(damage, crit);
+		_animatedSprite2D.Modulate = new Color(3,3,3);
+		_flashTween?.Kill();
+		_flashTween = CreateTween();
+		_flashTween.TweenProperty(_animatedSprite2D, "modulate", Colors.White, 0.1);
 		var damageNumber = _damageNumberScene.Instantiate<DamageNumber>();
 		GetTree().CurrentScene.AddChild(damageNumber);
 		damageNumber.GlobalPosition = GlobalPosition;
