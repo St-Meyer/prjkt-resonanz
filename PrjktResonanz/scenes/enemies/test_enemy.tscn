@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://clpt8oe462y2" path="res://PrjktResonanz/scripts/core/HealthComponent.cs" id="5_e7r3s"]
 [ext_resource type="Script" uid="uid://bpn84e1svijvi" path="res://PrjktResonanz/scripts/core/DetectionComponent.cs" id="6_e7r3s"]
 [ext_resource type="Script" uid="uid://c218hb64l202o" path="res://PrjktResonanz/scripts/core/EnemyDataComponent.cs" id="6_r747s"]
+[ext_resource type="Script" uid="uid://bgd63m6ma2qs4" path="res://PrjktResonanz/scripts/core/HitFlashComponent.cs" id="8_hrbuc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3nm3y"]
 atlas = ExtResource("2_r747s")
@@ -131,3 +132,8 @@ script = ExtResource("4_rgnb7")
 [node name="EnemyDataComponent" type="Node" parent="." unique_id=1458238996]
 script = ExtResource("6_r747s")
 EnemyId = "TestEnemy"
+
+[node name="HitFlashComponent" type="Node" parent="." unique_id=1439292024 node_paths=PackedStringArray("Target", "HealthComponent")]
+script = ExtResource("8_hrbuc")
+Target = NodePath("../AnimatedSprite2D")
+HealthComponent = NodePath("../HealthComponent")
