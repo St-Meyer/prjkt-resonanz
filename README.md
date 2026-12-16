@@ -21,7 +21,7 @@ But there's a rule Lyra learns to late and with an high payment.
 | Area | Tool |
 |------|------|
 | Engine | Godot 4 (C#) |
-| Pixel Art | Aseprite |
+| Pixel Art | Manabit |
 | Music | FL Studio |
 | Version Control | Git / GitHub |
 
@@ -33,14 +33,14 @@ Early development. Currently building the technical foundation.
 
 **Done**
 - [x] Core architecture: `CharacterBody2D` with `IDamageable` / `IAttacker`
-- [x] `HealthComponent` & `AttackComponent` as modular child nodes
-- [x] Autoloads: `PlayerData` (stats + signals), `GameManager`
+- [x] Multiple components as modular child nodes
+- [x] Autoloads: `PlayerData` (stats + signals), `GameManager` and `EnemyData`
 - [x] HUD health bar reacting to player data via signals
 - [x] First test enemy
-- [x] Player movement (run, jump, attack)
+- [x] First flying test enemy
+- [x] Player movement (run, jump, attack and sprint)
 
 **Next up**
-- [ ] Player movement & animation (dash)
 - [ ] First hand-drawn Lyra sprite + animations
 - [ ] Combat feel & attack tutorial
 - [ ] First playable Resonance
