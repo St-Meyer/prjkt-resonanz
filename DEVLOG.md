@@ -119,4 +119,4 @@
 	Bugfixing - Neues Spiel setzt activeSave auf null und resettet das Health.
 2026-12-16:
 	Animation Methode, damit Animationen sich nicht überlagern.
-	
+	Flash Animation für erlittenen Schaden beim Gegner.
