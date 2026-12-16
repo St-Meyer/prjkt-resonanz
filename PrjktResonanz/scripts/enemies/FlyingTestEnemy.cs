@@ -5,7 +5,7 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 	private Area2D _attackHitbox;
 	private Area2D _detectionArea;
 	//TODO: private AnimatedSprite2D _animatedSprite2D;
-	private Sprite2D _sprite2D;
+	private AnimatedSprite2D _animatedSprite2D;
 	private AttackComponent _attackComponent;
 	private HealthComponent _healthComponent;
 	private DetectionComponent _detectionComponent;
@@ -21,7 +21,7 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		_sprite2D = GetNode<Sprite2D>("Sprite2D");
+		_animatedSprite2D = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		// TODO: _animatedSprite2D = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		_attackHitbox = GetNode<Area2D>("AttackHitbox");
 		_attackComponent = GetNode<AttackComponent>("AttackComponent");
@@ -135,14 +135,14 @@ public partial class FlyingTestEnemy : CharacterBody2D, IDamageable
 		// Looking right
 		if (_dir.X < 0)
 		{
-			_sprite2D.FlipH = false;
+			_animatedSprite2D.FlipH = false;
 			_attackHitbox.Position = new Vector2(-Mathf.Abs(
 			_attackHitbox.Position.X), _attackHitbox.Position.Y);
 		}
 		// Looking left
 		else
 		{
-			_sprite2D.FlipH = true;
+			_animatedSprite2D.FlipH = true;
 			_attackHitbox.Position = new Vector2(Mathf.Abs(
 			_attackHitbox.Position.X), _attackHitbox.Position.Y);
 		}

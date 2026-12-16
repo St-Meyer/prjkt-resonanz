@@ -6,6 +6,22 @@
 [ext_resource type="Script" uid="uid://clpt8oe462y2" path="res://PrjktResonanz/scripts/core/HealthComponent.cs" id="4_5ypi4"]
 [ext_resource type="Script" uid="uid://tkeqk0hl3nyl" path="res://PrjktResonanz/scripts/core/AttackComponent.cs" id="5_5377l"]
 [ext_resource type="Script" uid="uid://c218hb64l202o" path="res://PrjktResonanz/scripts/core/EnemyDataComponent.cs" id="6_hpwsr"]
+[ext_resource type="Script" uid="uid://bgd63m6ma2qs4" path="res://PrjktResonanz/scripts/core/HitFlashComponent.cs" id="7_8lr2y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vp64a"]
+atlas = ExtResource("2_8lr2y")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ypi4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vp64a")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oykwq"]
 radius = 29.0
@@ -21,8 +37,9 @@ radius = 78.10249
 motion_mode = 1
 script = ExtResource("1_g3q20")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1409663784]
-texture = ExtResource("2_8lr2y")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1501249749]
+sprite_frames = SubResource("SpriteFrames_5ypi4")
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1788732692]
 position = Vector2(3, -5)
@@ -57,3 +74,8 @@ EnemyId = "FlyingTestEnemy"
 
 [node name="Timer" type="Timer" parent="." unique_id=72419249]
 autostart = true
+
+[node name="HitFlashComponent" type="Node" parent="." unique_id=620947872 node_paths=PackedStringArray("Target", "HealthComponent")]
+script = ExtResource("7_8lr2y")
+Target = NodePath("../AnimatedSprite2D")
+HealthComponent = NodePath("../HealthComponent")
