@@ -50,7 +50,6 @@ public partial class HealthComponent : Node, IDamageable
 		{
 			_currentHealth -= damage;
 			EmitSignal(SignalName.HealthChanged, _currentHealth);
-			GD.Print("Current Health: " + _currentHealth);
 			
 			if (PlayerDataPath != null && !PlayerDataPath.IsEmpty)
 			{

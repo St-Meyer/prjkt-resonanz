@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://dyppfllnvsj2u"]
 
 [ext_resource type="Script" uid="uid://cknn1ifiwxcbm" path="res://PrjktResonanz/scripts/player/Player.cs" id="1_tp8mg"]
-[ext_resource type="Texture2D" uid="uid://dx5xjnwf6n4nk" path="res://PrjktResonanz/assets/sprites/lyra/ChatGPT Image 8. Juni 2026, 12_32_37(1).png" id="2_eywtg"]
 [ext_resource type="Texture2D" uid="uid://cgymr7yh6xedf" path="res://PrjktResonanz/assets/sprites/lyra/tod2(2).png" id="2_ky7ax"]
+[ext_resource type="Texture2D" uid="uid://da47ldt7m7aep" path="res://PrjktResonanz/assets/sprites/lyra/idle.png" id="3_357oo"]
 [ext_resource type="Script" uid="uid://clpt8oe462y2" path="res://PrjktResonanz/scripts/core/HealthComponent.cs" id="3_ehwie"]
 [ext_resource type="Texture2D" uid="uid://t46cccoy2kq6" path="res://PrjktResonanz/assets/sprites/lyra/running.png" id="4_357oo"]
+[ext_resource type="Texture2D" uid="uid://b6bvbtrow5a2j" path="res://PrjktResonanz/assets/sprites/lyra/jump.png" id="4_aia6k"]
 [ext_resource type="Script" uid="uid://tkeqk0hl3nyl" path="res://PrjktResonanz/scripts/core/AttackComponent.cs" id="4_ky7ax"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w8mub"]
@@ -31,9 +32,33 @@ region = Rect2(384, 0, 128, 128)
 atlas = ExtResource("2_ky7ax")
 region = Rect2(512, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jbyxq"]
-atlas = ExtResource("2_eywtg")
+[sub_resource type="AtlasTexture" id="AtlasTexture_5tao3"]
+atlas = ExtResource("3_357oo")
 region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bks5c"]
+atlas = ExtResource("4_aia6k")
+region = Rect2(0, 0, 156, 156)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcmo3"]
+atlas = ExtResource("4_aia6k")
+region = Rect2(156, 0, 156, 156)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0g1i"]
+atlas = ExtResource("4_aia6k")
+region = Rect2(312, 0, 156, 156)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5d00"]
+atlas = ExtResource("4_aia6k")
+region = Rect2(0, 156, 156, 156)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vj6pw"]
+atlas = ExtResource("4_aia6k")
+region = Rect2(156, 156, 156, 156)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngl4h"]
+atlas = ExtResource("4_aia6k")
+region = Rect2(312, 156, 156, 156)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_357oo"]
 atlas = ExtResource("4_357oo")
@@ -91,11 +116,34 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jbyxq")
+"texture": SubResource("AtlasTexture_5tao3")
 }],
 "loop": 1,
 "name": &"idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bks5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcmo3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0g1i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x5d00")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vj6pw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ngl4h")
+}],
+"loop": 0,
+"name": &"jumping",
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -138,17 +186,16 @@ shape = SubResource("CapsuleShape2D_w8mub")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1640823629]
 light_mask = 5
-position = Vector2(2.2737368e-13, -2.3841858e-07)
-scale = Vector2(0.2783203, 0.34375)
+position = Vector2(2.0584085, 0.61992115)
+scale = Vector2(0.23002039, 0.29974458)
 sprite_frames = SubResource("SpriteFrames_tmhjf")
-animation = &"running"
+animation = &"jumping"
 
 [node name="AttackHitBox" type="Area2D" parent="." unique_id=1115798563]
-position = Vector2(-27, 1)
+position = Vector2(25, 0)
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitBox" unique_id=508117594]
-position = Vector2(1, -1)
 shape = SubResource("RectangleShape2D_tp8mg")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=205946456]

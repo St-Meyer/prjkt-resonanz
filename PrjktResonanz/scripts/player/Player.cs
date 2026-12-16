@@ -17,6 +17,7 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 	private float _attackTimer;
 	private bool _isDead;
 	private bool _isRunning;
+	private bool _isJumping;
 	private bool _isInCutscene;
 	private Area2D _attackHitbox;
 	private AnimatedSprite2D _animatedSprite2D;
@@ -37,6 +38,7 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 		_attackTime = _playerData.AttackTime;
 		
 		_isRunning = false;
+		_isJumping = false;
 		_isDead = false;
 		_attackHitbox.Monitoring = false;
 
@@ -84,9 +86,17 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (!_isDead && !_isRunning)
+		if (!_isDead && !_isRunning && !_isJumping)
 		{
 			_animatedSprite2D.Play("idle");
+		}
+		if (!_isDead && !_isJumping && _isRunning)
+		{
+			_animatedSprite2D.Play("running");
+		}
+		if (!_isDead && !_isRunning && _isJumping)
+		{
+			_animatedSprite2D.Play("jumping");
 		}
 
 		Vector2 velocity = Velocity;
@@ -120,8 +130,16 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 		// Handle Jump.
 		if (Input.IsActionJustPressed("jump") && (IsOnFloor() || _coyoteTimer > 0) && !_isDead)
 		{
+			_isJumping = true;
+			_isRunning = false;
+			_animatedSprite2D.Play("jumping");
 			_coyoteTimer = 0;
 			velocity.Y = JumpVelocity;
+		}
+
+		if (IsOnFloor() && !_isDead && !_isRunning)
+		{
+			_animatedSprite2D.Play("idle");
 		}
 
 		// Get the input direction and handle the movement/deceleration.
@@ -137,7 +155,7 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 			else{
 				velocity.X = direction * _speed;
 			}
-			
+
 			// Looking right
 			if (direction < 0) {
 				_animatedSprite2D.FlipH = true;
@@ -155,6 +173,7 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 		else
 		{
 			_isRunning = false;
+			_animatedSprite2D.Play("idle");
 			velocity.X = Mathf.MoveToward(Velocity.X, 0, _speed);
 		}
 		
