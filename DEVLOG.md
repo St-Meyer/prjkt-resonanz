@@ -120,3 +120,4 @@
 2026-12-16:
 	Animation Methode, damit Animationen sich nicht überlagern.
 	Flash Animation für erlittenen Schaden beim Gegner.
+	FlyingTestEnemy nun AnimatedSprite2D

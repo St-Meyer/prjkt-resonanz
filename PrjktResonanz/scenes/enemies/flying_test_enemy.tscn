@@ -72,10 +72,10 @@ script = ExtResource("5_5377l")
 script = ExtResource("6_hpwsr")
 EnemyId = "FlyingTestEnemy"
 
-[node name="Timer" type="Timer" parent="." unique_id=72419249]
-autostart = true
-
 [node name="HitFlashComponent" type="Node" parent="." unique_id=620947872 node_paths=PackedStringArray("Target", "HealthComponent")]
 script = ExtResource("7_8lr2y")
 Target = NodePath("../AnimatedSprite2D")
 HealthComponent = NodePath("../HealthComponent")
+
+[node name="Timer" type="Timer" parent="." unique_id=72419249]
+autostart = true
