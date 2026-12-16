@@ -189,7 +189,7 @@ light_mask = 5
 position = Vector2(2.0584085, 0.61992115)
 scale = Vector2(0.23002039, 0.29974458)
 sprite_frames = SubResource("SpriteFrames_tmhjf")
-animation = &"jumping"
+animation = &"death"
 
 [node name="AttackHitBox" type="Area2D" parent="." unique_id=1115798563]
 position = Vector2(25, 0)

@@ -16,8 +16,6 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 	private bool _onAttack;
 	private float _attackTimer;
 	private bool _isDead;
-	private bool _isRunning;
-	private bool _isJumping;
 	private bool _isInCutscene;
 	private Area2D _attackHitbox;
 	private AnimatedSprite2D _animatedSprite2D;
@@ -37,8 +35,6 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 		_speed = _playerData.Speed;
 		_attackTime = _playerData.AttackTime;
 		
-		_isRunning = false;
-		_isJumping = false;
 		_isDead = false;
 		_attackHitbox.Monitoring = false;
 
@@ -71,34 +67,26 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 	public void OnDied()
 	{
 		_isDead = true;
-		_animatedSprite2D.Play("death");
 	}
 
 	public async void OnAnimationFinished()
 	{
+		if (_animatedSprite2D.Animation != "death") return;
 		if(_isDead)
 		{
 			await ToSignal(GetTree().CreateTimer(1.0), "timeout");
 			GetTree().ChangeSceneToFile("res://PrjktResonanz/scenes/ui/game_over.tscn");
 		}
+	}
 
+	public void PlayAnimation(string animationName)
+	{
+		if (_animatedSprite2D.Animation == animationName) return;
+		_animatedSprite2D.Play(animationName);
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (!_isDead && !_isRunning && !_isJumping)
-		{
-			_animatedSprite2D.Play("idle");
-		}
-		if (!_isDead && !_isJumping && _isRunning)
-		{
-			_animatedSprite2D.Play("running");
-		}
-		if (!_isDead && !_isRunning && _isJumping)
-		{
-			_animatedSprite2D.Play("jumping");
-		}
-
 		Vector2 velocity = Velocity;
 	
 		// Coyote Timer
@@ -127,19 +115,12 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 				_attackHitbox.Monitoring = false;
 			}
 		}
+		
 		// Handle Jump.
 		if (Input.IsActionJustPressed("jump") && (IsOnFloor() || _coyoteTimer > 0) && !_isDead)
 		{
-			_isJumping = true;
-			_isRunning = false;
-			_animatedSprite2D.Play("jumping");
 			_coyoteTimer = 0;
 			velocity.Y = JumpVelocity;
-		}
-
-		if (IsOnFloor() && !_isDead && !_isRunning)
-		{
-			_animatedSprite2D.Play("idle");
 		}
 
 		// Get the input direction and handle the movement/deceleration.
@@ -147,8 +128,6 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 		
 		if (direction != 0 && !_isInCutscene && !_isDead)
 		{
-			_isRunning = true;
-			_animatedSprite2D.Play("running");
 			if (Input.IsActionPressed("speedup") && IsOnFloor() && !_isDead) {
 				velocity.X = direction * _speed * 1.5f;
 			}
@@ -172,11 +151,14 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 		}
 		else
 		{
-			_isRunning = false;
-			_animatedSprite2D.Play("idle");
 			velocity.X = Mathf.MoveToward(Velocity.X, 0, _speed);
 		}
 		
+		if (_isDead) PlayAnimation("death");
+		else if (!IsOnFloor()) PlayAnimation("jumping");
+		else if (direction != 0 && !_isInCutscene) PlayAnimation("running");
+		else PlayAnimation("idle");
+
 		Velocity = velocity;
 		MoveAndSlide();
 	}
