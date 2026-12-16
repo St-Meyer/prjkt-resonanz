@@ -5,6 +5,7 @@ public partial class HealthComponent : Node, IDamageable
 {
 	[Signal] public delegate void HealthChangedEventHandler(int newHealth);
 	[Signal] public delegate void DiedEventHandler();
+	[Signal] public delegate void DamagedEventHandler();
 
 	[Export] public NodePath PlayerDataPath;
 	
@@ -49,7 +50,7 @@ public partial class HealthComponent : Node, IDamageable
 		if (!IsDead)
 		{
 			_currentHealth -= damage;
-			
+			EmitSignal(SignalName.Damaged);
 			EmitSignal(SignalName.HealthChanged, _currentHealth);
 			
 			if (PlayerDataPath != null && !PlayerDataPath.IsEmpty)
