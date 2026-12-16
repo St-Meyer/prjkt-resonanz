@@ -157,6 +157,7 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 		if (_isDead) PlayAnimation("death");
 		else if (!IsOnFloor()) PlayAnimation("jumping");
 		else if (direction != 0 && !_isInCutscene) PlayAnimation("running");
+		else if (_onAttack) PlayAnimation("attack");
 		else PlayAnimation("idle");
 
 		Velocity = velocity;
