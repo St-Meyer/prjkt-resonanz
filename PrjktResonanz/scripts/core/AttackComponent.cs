@@ -26,9 +26,7 @@ public partial class AttackComponent : Node, IAttacker
 		}
 		if (PlayerDataPath != null && !PlayerDataPath.IsEmpty)
 		{
-			_playerData = GetNode<PlayerData>("/root/PlayerData");
-			_strength = _playerData.BasicStrength;
-			_attackTime = _playerData.AttackTime;
+			CallDeferred(nameof(LoadPlayerData));
 		}
 	}
 
@@ -43,6 +41,12 @@ public partial class AttackComponent : Node, IAttacker
 		}
 	}
 
+	public void LoadPlayerData()
+	{
+		_playerData = GetNode<PlayerData>("/root/PlayerData");
+		_strength = _playerData.BasicStrength;
+		_attackTime = _playerData.AttackTime;
+	}
 	public void LoadEnemyData()
 	{
 		_enemyData = GetNode<EnemyDataComponent>("../EnemyDataComponent");
