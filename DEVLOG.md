@@ -121,3 +121,5 @@
 	Animation Methode, damit Animationen sich nicht überlagern.
 	Flash Animation für erlittenen Schaden beim Gegner.
 	FlyingTestEnemy nun AnimatedSprite2D
+2026-12-17:
+	CameraShake für mehr Impact beim Angriff
