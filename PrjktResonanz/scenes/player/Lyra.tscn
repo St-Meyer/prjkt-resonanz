@@ -9,10 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://b6bvbtrow5a2j" path="res://PrjktResonanz/assets/sprites/lyra/jump.png" id="4_aia6k"]
 [ext_resource type="Script" uid="uid://tkeqk0hl3nyl" path="res://PrjktResonanz/scripts/core/AttackComponent.cs" id="4_ky7ax"]
 [ext_resource type="Script" uid="uid://3ntjirp8fhed" path="res://PrjktResonanz/scripts/ui/Camera2d.cs" id="7_ynpfc"]
+[ext_resource type="Script" uid="uid://bgd63m6ma2qs4" path="res://PrjktResonanz/scripts/core/HitFlashComponent.cs" id="10_pgy8a"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w8mub"]
 radius = 13.0
-height = 44.0
+height = 36.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jg64h"]
 atlas = ExtResource("2_3ewdg")
@@ -245,15 +246,14 @@ size = Vector2(24, 19)
 script = ExtResource("1_tp8mg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=344329877]
-position = Vector2(0, -4)
 shape = SubResource("CapsuleShape2D_w8mub")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1640823629]
 light_mask = 5
-position = Vector2(2.3841858e-07, 5.9604645e-08)
+position = Vector2(0.9999943, -1)
 scale = Vector2(0.23002039, 0.29974458)
 sprite_frames = SubResource("SpriteFrames_tmhjf")
-animation = &"attack"
+animation = &"idle"
 
 [node name="AttackHitBox" type="Area2D" parent="." unique_id=1115798563]
 position = Vector2(25, 0)
@@ -275,5 +275,10 @@ PlayerDataPath = NodePath("/root/PlayerData")
 [node name="AttackComponent" type="Node" parent="." unique_id=1043214243]
 script = ExtResource("4_ky7ax")
 PlayerDataPath = NodePath("/root/PlayerData")
+
+[node name="HitFlashComponent" type="Node" parent="." unique_id=2019064510 node_paths=PackedStringArray("Target", "HealthComponent")]
+script = ExtResource("10_pgy8a")
+Target = NodePath("../AnimatedSprite2D")
+HealthComponent = NodePath("../HealthComponent")
 
 [connection signal="body_entered" from="AttackHitBox" to="." method="_on_attack_hit_box_body_entered"]
