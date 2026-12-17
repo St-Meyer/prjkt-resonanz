@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://t46cccoy2kq6" path="res://PrjktResonanz/assets/sprites/lyra/running.png" id="4_357oo"]
 [ext_resource type="Texture2D" uid="uid://b6bvbtrow5a2j" path="res://PrjktResonanz/assets/sprites/lyra/jump.png" id="4_aia6k"]
 [ext_resource type="Script" uid="uid://tkeqk0hl3nyl" path="res://PrjktResonanz/scripts/core/AttackComponent.cs" id="4_ky7ax"]
+[ext_resource type="Script" uid="uid://3ntjirp8fhed" path="res://PrjktResonanz/scripts/ui/Camera2d.cs" id="7_ynpfc"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w8mub"]
 radius = 13.0
@@ -265,6 +266,7 @@ shape = SubResource("RectangleShape2D_tp8mg")
 position = Vector2(0, -36)
 zoom = Vector2(2, 2)
 limit_smoothed = true
+script = ExtResource("7_ynpfc")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=539187104]
 script = ExtResource("3_ehwie")

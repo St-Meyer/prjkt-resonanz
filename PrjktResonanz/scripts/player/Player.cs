@@ -23,6 +23,7 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 	private PlayerData _playerData;
 	public HealthComponent HealthComponent;
 	private IDamageable _currentTarget;
+	private Camera2d _camera;
 
 	public override void _Ready()
 	{
@@ -31,6 +32,7 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 		HealthComponent = GetNode<HealthComponent>("HealthComponent");
 		_attackComponent = GetNode<AttackComponent>("AttackComponent");
 		_playerData = GetNode<PlayerData>("/root/PlayerData");
+		_camera = GetNode<Camera2d>("Camera2D");
 
 		_speed = _playerData.Speed;
 		_attackTime = _playerData.AttackTime;
@@ -54,6 +56,7 @@ public partial class Player : CharacterBody2D, IDamageable, ITargetable{
 	public void OnAttackExecuted(int damage, bool crit)
 	{
 		_currentTarget.TakeDamage(damage, crit);
+		_camera.CameraShake(2);
 	}
 	
 	public void OnAttackHitboxBodyEntered(Node2D body) {
